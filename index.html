@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesh Gradient 图片边框生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- 顶部栏 -->
+        <header class="header">
+            <h1>✨ Mesh Gradient 图片边框</h1>
+        </header>
+
+        <main class="main-content">
+            <!-- 左侧控制面板 -->
+            <aside class="control-panel">
+                <!-- 上传区域 -->
+                <div class="panel-section">
+                    <label class="upload-area" id="uploadArea" for="imageInput">
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                        <div class="upload-content">
+                            <span class="upload-icon">📷</span>
+                            <p>拖拽或点击上传</p>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- 预设主题 -->
+                <div class="panel-section">
+                    <h3>🎨 主题</h3>
+                    <div class="preset-grid">
+                        <button class="preset-btn active" data-preset="sunset"
+                            style="background: linear-gradient(135deg, #FF3CAC, #FF9671, #FFC75F, #F9F871);">
+                            <span>🌅</span>
+                        </button>
+                        <button class="preset-btn" data-preset="ocean"
+                            style="background: linear-gradient(135deg, #00C9FF, #92FE9D, #00D9F5, #A8EDEA);">
+                            <span>🌊</span>
+                        </button>
+                        <button class="preset-btn" data-preset="aurora"
+                            style="background: linear-gradient(135deg, #667EEA, #764BA2, #F093FB, #43E97B);">
+                            <span>🌌</span>
+                        </button>
+                        <button class="preset-btn" data-preset="candy"
+                            style="background: linear-gradient(135deg, #FA709A, #FEE140, #A8EDEA, #FED6E3);">
+                            <span>🍬</span>
+                        </button>
+                        <button class="preset-btn" data-preset="forest"
+                            style="background: linear-gradient(135deg, #11998E, #38EF7D, #C6FFDD, #FBD786);">
+                            <span>🌲</span>
+                        </button>
+                        <button class="preset-btn" data-preset="neon"
+                            style="background: linear-gradient(135deg, #F857A6, #FF5858, #00D2FF, #3A7BD5);">
+                            <span>💜</span>
+                        </button>
+                        <button class="preset-btn" data-preset="galaxy"
+                            style="background: linear-gradient(135deg, #0F2027, #9D50BB, #6E48AA, #43CEA2);">
+                            <span>🌠</span>
+                        </button>
+                        <button class="preset-btn" data-preset="fire"
+                            style="background: linear-gradient(135deg, #F12711, #F5AF19, #FF416C, #FF4B2B);">
+                            <span>🔥</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 设置 -->
+                <div class="panel-section">
+                    <h3>🔧 设置</h3>
+                    <div class="settings-row">
+                        <div class="setting-item">
+                            <div class="setting-header">
+                                <span class="setting-label">宽度</span>
+                                <span class="setting-value" id="borderWidthValue">10</span>
+                            </div>
+                            <input type="range" id="borderWidth" min="5" max="60" value="10">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-header">
+                                <span class="setting-label">圆角</span>
+                                <span class="setting-value" id="borderRadiusValue">20</span>
+                            </div>
+                            <input type="range" id="borderRadius" min="0" max="60" value="20">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 颜色 -->
+                <div class="panel-section">
+                    <h3>🎯 颜色</h3>
+                    <div class="color-row">
+                        <input type="color" id="color1" value="#FF3CAC" title="颜色1">
+                        <input type="color" id="color2" value="#FF9671" title="颜色2">
+                        <input type="color" id="color3" value="#FFC75F" title="颜色3">
+                        <input type="color" id="color4" value="#F9F871" title="颜色4">
+                    </div>
+                </div>
+
+                <!-- 导出 -->
+                <div class="panel-section export-section">
+                    <div class="export-row">
+                        <select id="exportFormat" class="format-select">
+                            <option value="png">PNG</option>
+                            <option value="jpeg">JPG</option>
+                            <option value="webp">WebP</option>
+                        </select>
+                        <button class="export-btn" id="exportBtn">
+                            📥 导出
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 预览区域 -->
+            <section class="preview-section">
+                <div class="preview-container">
+                    <div class="frame-wrapper" id="frameWrapper">
+                        <div class="mesh-gradient" id="meshGradient"></div>
+                        <div class="image-container" id="imageContainer">
+                            <div class="placeholder" id="placeholder">
+                                <span>🖼️</span>
+                                <p>上传图片预览</p>
+                            </div>
+                            <img id="previewImage" src="" alt="预览图片" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+                <div class="preview-info">
+                    <p id="imageDimensions">拖拽图片到此处</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <canvas id="exportCanvas" style="display: none;"></canvas>
+    <input type="hidden" id="animationSpeed" value="6">
+    <input type="hidden" id="exportQuality" value="95">
+
+    <script src="app.js"></script>
+</body>
+
+</html>
