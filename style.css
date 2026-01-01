@@ -590,190 +590,219 @@ body.global-drag::after {
     }
 }
 
-/* 手机端 */
+/* 手机端 - 一屏显示 */
 @media (max-width: 600px) {
 
     html,
     body {
-        overflow-x: hidden;
-        overflow-y: auto;
+        overflow: hidden;
+        height: 100%;
     }
 
     .app-container {
-        padding: 8px 10px;
-        height: auto;
-        min-height: 100vh;
+        padding: 6px 8px;
+        height: 100vh;
+        height: 100dvh;
+        /* 动态视口高度，解决移动端地址栏问题 */
+        display: flex;
+        flex-direction: column;
     }
 
     .header {
-        padding: 4px 0 8px;
+        padding: 2px 0 4px;
+        flex-shrink: 0;
     }
 
     .header h1 {
-        font-size: 1rem;
-    }
-
-    .main-content {
-        grid-template-rows: auto auto;
-        gap: 10px;
-    }
-
-    .control-panel {
-        max-height: none;
-        overflow-y: visible;
-        padding: 12px;
-        gap: 12px;
-    }
-
-    .preview-section {
-        min-height: 250px;
-        max-height: 50vh;
-        padding: 10px;
-    }
-
-    /* 上传区域 - 更大的触摸目标 */
-    .upload-area {
-        padding: 16px 12px;
-        min-height: 60px;
-    }
-
-    .upload-icon {
-        font-size: 1.4rem;
-    }
-
-    .upload-content p {
-        font-size: 0.75rem;
-    }
-
-    /* 主题按钮 - 更大触摸区域 */
-    .preset-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 6px;
-    }
-
-    .preset-btn {
-        min-height: 52px;
-        border-radius: 10px;
-    }
-
-    .preset-btn span {
-        font-size: 1.1rem;
-    }
-
-    /* 设置项 */
-    .settings-row {
-        gap: 8px;
-    }
-
-    .setting-item {
-        padding: 8px 10px;
-    }
-
-    .setting-label {
-        font-size: 0.7rem;
-    }
-
-    .setting-value {
-        font-size: 0.8rem;
-        padding: 2px 6px;
-    }
-
-    /* 滑块 - 更大触摸区域 */
-    input[type="range"] {
-        height: 6px;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-        width: 20px;
-        height: 20px;
-    }
-
-    /* 颜色选择器 - 更大触摸区域 */
-    .color-row {
-        gap: 6px;
-    }
-
-    .color-row input[type="color"] {
-        height: 44px;
-        border-radius: 10px;
-    }
-
-    /* 导出按钮 */
-    .export-section {
-        padding-top: 8px;
-    }
-
-    .export-row {
-        gap: 8px;
-    }
-
-    .format-select {
-        width: 80px;
-        padding: 10px 8px;
-        font-size: 0.8rem;
-    }
-
-    .export-btn {
-        padding: 12px 16px;
         font-size: 0.9rem;
     }
 
-    /* 预览区域 */
-    .frame-wrapper {
+    .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-height: 0;
+    }
+
+    /* 预览区域 - 占据主要空间 */
+    .preview-section {
+        order: 1;
+        flex: 1;
+        min-height: 0;
         padding: 8px;
-        border-radius: 14px;
-        max-width: 90%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .preview-container {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .frame-wrapper {
+        padding: 6px;
+        border-radius: 12px;
+        max-height: 100%;
     }
 
     .image-container {
-        min-width: 140px;
-        min-height: 140px;
-        border-radius: 10px;
+        min-width: 100px;
+        min-height: 100px;
+        border-radius: 8px;
     }
 
     .placeholder {
-        padding: 30px;
+        padding: 20px;
     }
 
     .placeholder span {
-        font-size: 2rem;
+        font-size: 1.5rem;
+        margin-bottom: 4px;
     }
 
     .placeholder p {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
     }
 
     #previewImage {
-        max-height: 40vh;
+        max-height: 100%;
+        max-width: 100%;
     }
 
     .preview-info {
-        margin-top: 10px;
-        padding: 8px 14px;
+        margin-top: 6px;
+        padding: 4px 10px;
+        flex-shrink: 0;
     }
 
     .preview-info p {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
     }
 
-    /* 全局拖拽提示 */
-    body.global-drag::after {
-        font-size: 0.95rem;
-        padding: 12px 24px;
+    /* 控制面板 - 紧凑布局 */
+    .control-panel {
+        order: 2;
+        flex-shrink: 0;
+        padding: 8px;
+        gap: 6px;
+        max-height: 45%;
+        overflow-y: auto;
     }
 
-    /* Toast 提示 */
-    .toast {
-        padding: 10px 20px;
-        font-size: 0.85rem;
-        border-radius: 10px;
-        bottom: 15px;
+    .panel-section {
+        margin-bottom: 0;
     }
 
-    /* 面板标题 */
     .panel-section h3 {
+        font-size: 0.7rem;
+        margin-bottom: 4px;
+    }
+
+    /* 上传区域 - 紧凑 */
+    .upload-area {
+        padding: 8px;
+        min-height: 36px;
+    }
+
+    .upload-icon {
+        font-size: 1rem;
+        margin-bottom: 0;
+    }
+
+    .upload-content p {
+        font-size: 0.65rem;
+    }
+
+    /* 主题按钮 - 紧凑一行 */
+    .preset-grid {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 4px;
+    }
+
+    .preset-btn {
+        min-height: 36px;
+        aspect-ratio: 1;
+        border-radius: 8px;
+    }
+
+    .preset-btn span {
+        font-size: 0.85rem;
+    }
+
+    /* 设置和颜色合并一行 */
+    .settings-row {
+        gap: 6px;
+    }
+
+    .setting-item {
+        padding: 6px 8px;
+    }
+
+    .setting-label {
+        font-size: 0.65rem;
+    }
+
+    .setting-value {
+        font-size: 0.7rem;
+        padding: 1px 4px;
+    }
+
+    input[type="range"] {
+        height: 4px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* 颜色选择器 - 更紧凑 */
+    .color-row {
+        gap: 4px;
+    }
+
+    .color-row input[type="color"] {
+        height: 32px;
+        border-radius: 8px;
+    }
+
+    /* 导出区域 */
+    .export-section {
+        padding-top: 4px;
+        border-top: none;
+        margin-top: 0;
+    }
+
+    .export-row {
+        gap: 6px;
+    }
+
+    .format-select {
+        width: 65px;
+        padding: 8px 6px;
+        font-size: 0.75rem;
+        border-radius: 8px;
+    }
+
+    .export-btn {
+        padding: 8px 12px;
         font-size: 0.8rem;
-        margin-bottom: 8px;
+        border-radius: 8px;
+    }
+
+    /* Toast */
+    .toast {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+        border-radius: 8px;
+        bottom: 10px;
+    }
+
+    /* 拖拽提示 */
+    body.global-drag::after {
+        font-size: 0.85rem;
+        padding: 10px 20px;
     }
 }
 
